@@ -1,0 +1,8 @@
+# Backend
+backend/node_modules
+backend/db/*.db
+backend/.env
+
+# Root-level node_modules, just in case
+node_modules
+.DS_Store

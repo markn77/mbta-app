@@ -10,3 +10,15 @@ export const ROUTE_COLORS = {
   "Green-D": "#00843D",
   "Green-E": "#00843D",
 };
+
+// What direction_id 0 and 1 mean on each line, for labeling platforms.
+export const DIRECTION_LABELS = {
+  Red: ["Southbound", "Northbound"],
+  Mattapan: ["Outbound to Mattapan", "Inbound to Ashmont"],
+  Orange: ["Southbound", "Northbound"],
+  Blue: ["Westbound", "Eastbound"],
+  "Green-B": ["Westbound", "Eastbound"],
+  "Green-C": ["Westbound", "Eastbound"],
+  "Green-D": ["Westbound", "Eastbound"],
+  "Green-E": ["Westbound", "Eastbound"],
+};

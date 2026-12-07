@@ -7,6 +7,7 @@ import { useMapZoom } from "../../hooks/useMapZoom";
 import RouteLine from "./RouteLine";
 import StopMarker from "./StopMarker";
 import VehicleMarker from "./VehicleMarker";
+import "./css/TransitMap.css";
 
 export default function TransitMap() {
   const stops = useStops(ROUTES);
@@ -16,29 +17,31 @@ export default function TransitMap() {
   const [zoom, ZoomWatcher] = useMapZoom(12);
 
   return (
-    <MapContainer
-      center={[42.3601, -71.0589]}
-      zoom={12}
-      style={{ height: "100%", width: "100%" }}
-    >
-      <ZoomWatcher />
-      <TileLayer
-        attribution="&copy; OpenStreetMap contributors"
-        url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-      />
+    <div className="map-container">
+      <MapContainer
+        center={[42.3601, -71.0589]}
+        zoom={12}
+        style={{ height: "100%", width: "100%" }}
+      >
+        <ZoomWatcher />
+        <TileLayer
+          attribution="&copy; OpenStreetMap contributors"
+          url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+        />
 
-      {shapes.map((shape) => (
-        <RouteLine key={shape.id} shape={shape} />
-      ))}
-
-      {stops.map((stop) => (
-        <StopMarker key={stop.id} stop={stop} />
-      ))}
-
-      {zoom >= 13 &&
-        vehicles.map((vehicle) => (
-          <VehicleMarker key={vehicle.id} vehicle={vehicle} />
+        {shapes.map((shape) => (
+          <RouteLine key={shape.id} shape={shape} />
         ))}
-    </MapContainer>
+
+        {stops.map((stop) => (
+          <StopMarker key={stop.id} stop={stop} />
+        ))}
+
+        {zoom >= 13 &&
+          vehicles.map((vehicle) => (
+            <VehicleMarker key={vehicle.id} vehicle={vehicle} />
+          ))}
+      </MapContainer>
+    </div>
   );
 }
